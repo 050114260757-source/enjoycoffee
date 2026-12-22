@@ -1,253 +1,737 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enjoy Coffee | Cà Phê &amp; Đặc Sản Cao Nguyên</title>
-  <meta name="description" content="Enjoy Coffee – Cà phê rang mộc, hạt Macca, cacao EJ Farm và đặc sản cao nguyên tại Đà Lạt &amp; Gia Nghĩa." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://enjoycoffee.id.vn/" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-display { font-family: 'Cormorant Garamond', serif; }
-  </style>
+    <!-- Meta SEO cơ bản -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mộc Trà — Tiệm Trà & Không Gian Tĩnh | moctra.id.vn</title>
+    <meta name="description" content="Mộc Trà — Chạm một ngụm trà, buông một nhịp vội. Tiệm trà đạo, matcha thủ công và không gian tĩnh tại giữa lòng Quận 3, TP.HCM.">
+    <link rel="canonical" href="https://moctra.id.vn/">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            DEFAULT: '#4A5D4E',
+                            light: '#647A68',
+                            dark: '#354438',
+                        },
+                        paper: {
+                            DEFAULT: '#F9F6F0',
+                            warm: '#F2EDE2',
+                        },
+                        charcoal: {
+                            DEFAULT: '#1F2421',
+                            soft: '#4B524E',
+                        },
+                        terracotta: {
+                            DEFAULT: '#B86B4B',
+                            dark: '#9A563A',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F9F6F0;
+            color: #1F2421;
+        }
+        .glass-nav {
+            background: rgba(249, 246, 240, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        /* Hiệu ứng ẩn thanh cuộn cho tab ngang trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
-<body class="bg-[#F6F1EA] text-[#23170F] antialiased">
+<body class="font-sans antialiased selection:bg-sage selection:text-white">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-[#23170F]/95 text-[#F6F1EA] backdrop-blur border-b border-[#3E2B1E]">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-lg bg-[#C98A4B] text-[#23170F] font-display font-bold text-xl flex items-center justify-center">E</span>
-        <div>
-          <div class="font-display text-xl font-bold tracking-wide leading-none">Enjoy Coffee</div>
-          <div class="text-[11px] text-[#D8C5B0]">Farm to Cup</div>
+    <!-- ==================== 1. HEADER ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-charcoal/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-sage text-paper flex items-center justify-center font-serif text-xl font-bold tracking-wider group-hover:bg-sage-dark transition-colors">
+                    M
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-serif text-2xl font-bold tracking-wide text-charcoal">Mộc Trà</span>
+                    <span class="block text-[10px] uppercase tracking-[0.22em] text-charcoal-soft">Không gian tĩnh</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal-soft">
+                <a href="#home" class="hover:text-sage transition-colors">Trang chủ</a>
+                <a href="#triet-ly" class="hover:text-sage transition-colors">Triết lý</a>
+                <a href="#thuc-don" class="hover:text-sage transition-colors">Thực đơn</a>
+                <a href="#bo-suu-tap" class="hover:text-sage transition-colors">Bộ sưu tập trà</a>
+                <a href="#nhat-ky" class="hover:text-sage transition-colors">Nhật ký</a>
+                <a href="#dat-ban" class="hover:text-sage transition-colors">Đặt bàn</a>
+            </nav>
+
+            <!-- Actions: Cart + Mobile Menu -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" aria-label="Mở giỏ hàng" class="relative p-2.5 rounded-full bg-paper-warm hover:bg-sage/10 text-charcoal transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-terracotta text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <a href="#dat-ban" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-sage hover:bg-sage-dark text-paper text-sm font-medium transition-colors shadow-sm">
+                    Đặt bàn
+                </a>
+                <button onclick="toggleMobileMenu()" aria-label="Menu di động" class="lg:hidden p-2.5 rounded-full hover:bg-paper-warm text-charcoal">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-[#EADFD2]">
-        <a href="#san-pham" class="hover:text-[#E5B074]">Sản phẩm</a>
-        <a href="#menu" class="hover:text-[#E5B074]">Menu</a>
-        <a href="#cau-chuyen" class="hover:text-[#E5B074]">Câu chuyện</a>
-        <a href="#tin-tuc" class="hover:text-[#E5B074]">Tin tức</a>
-        <a href="#lien-he" class="px-4 py-2 rounded-lg bg-[#C98A4B] text-[#23170F] font-semibold hover:bg-[#D99D60]">Liên hệ</a>
-      </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-paper border-b border-charcoal/10 px-4 pt-2 pb-5 space-y-1">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-paper-warm text-charcoal font-medium">Trang chủ</a>
+            <a href="#triet-ly" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-paper-warm text-charcoal font-medium">Triết lý</a>
+            <a href="#thuc-don" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-paper-warm text-charcoal font-medium">Thực đơn</a>
+            <a href="#bo-suu-tap" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-paper-warm text-charcoal font-medium">Bộ sưu tập trà</a>
+            <a href="#nhat-ky" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-paper-warm text-charcoal font-medium">Nhật ký</a>
+            <a href="#dat-ban" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-sage text-paper font-medium text-center mt-2">Đặt không gian</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=2000&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/4A5D4E/F9F6F0?text=Moc+Tra'"
+                     alt="Không gian trà đạo Mộc Trà"
+                     class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/55 to-charcoal/25"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
+                <div class="max-w-2xl text-paper">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper/15 border border-paper/25 backdrop-blur-sm text-xs uppercase tracking-[0.2em] mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                        Tiệm trà &amp; Không gian tĩnh • TP.HCM
+                    </span>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] tracking-tight mb-6">
+                        Chạm một ngụm trà,<br>
+                        <span class="italic font-medium text-paper/90">buông một nhịp vội.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-paper/85 font-light leading-relaxed mb-10 max-w-xl">
+                        Giữa những ồn ào phố thị, Mộc Trà giữ lại một khoảng hiên gỗ tĩnh lặng, nơi hương trà cổ thụ, chén gốm mộc và ánh sáng dịu dàng cùng chậm rãi trôi.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#thuc-don" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-sage hover:bg-sage-light text-paper font-medium transition-all shadow-lg">
+                            Khám phá thực đơn
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#dat-ban" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-paper/45 hover:bg-paper/10 text-paper font-medium backdrop-blur-sm transition-all">
+                            Đặt không gian
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#triet-ly" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-paper/70 hover:text-paper transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.2em]">Cuộn xuống</span>
+                <i class="fa-solid fa-chevron-down text-xs animate-bounce"></i>
+            </a>
+        </section>
+
+        <!-- ==================== 3. TRIẾT LÝ & KHÔNG GIAN ==================== -->
+        <section id="triet-ly" class="py-24 bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Text Content & 3 Pillars -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Triết lý của chúng tôi</span>
+                            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mt-2 leading-tight">
+                                Tối giản trong hình thức, sâu lắng trong hương vị.
+                            </h2>
+                            <p class="text-charcoal-soft mt-4 leading-relaxed font-light">
+                                Mỗi ấm trà tại Mộc Trà là kết quả của sự kiên nhẫn — từ cách chọn từng búp trà tươi, canh nhiệt độ nước chuẩn xác, cho đến cách bài trí một góc ngồi yên bình.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6 pt-2">
+                            <!-- Pillar 1 -->
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-2xl bg-sage/10 text-sage flex items-center justify-center">
+                                    <i class="fa-solid fa-leaf text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-charcoal">Trà cổ thụ thu hái thủ công</h3>
+                                    <p class="text-sm text-charcoal-soft mt-1 leading-relaxed">Lá trà nguyên bản từ những vùng núi cao mờ sương, thu hái một tôm hai lá và sao sấy tự nhiên.</p>
+                                </div>
+                            </div>
+                            <!-- Pillar 2 -->
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-2xl bg-sage/10 text-sage flex items-center justify-center">
+                                    <i class="fa-solid fa-temperature-half text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-charcoal">Nước suối lọc chuẩn nhiệt độ</h3>
+                                    <p class="text-sm text-charcoal-soft mt-1 leading-relaxed">Mỗi dòng trà được đánh thức bằng mức nhiệt riêng từ 70°C đến 95°C để giữ trọn vị ngọt hậu.</p>
+                                </div>
+                            </div>
+                            <!-- Pillar 3 -->
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-2xl bg-sage/10 text-sage flex items-center justify-center">
+                                    <i class="fa-solid fa-spa text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-charcoal">Không gian tĩnh tại không vội vã</h3>
+                                    <p class="text-sm text-charcoal-soft mt-1 leading-relaxed">Chất liệu gỗ mộc, ánh sáng tự nhiên và mùi trầm dịu nhẹ giúp bạn thư giãn trọn vẹn từng khoảnh khắc.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Asymmetric Photo Gallery -->
+                    <div class="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-6">
+                        <div class="col-span-7 space-y-4 sm:space-y-6">
+                            <div class="rounded-3xl overflow-hidden shadow-md h-72 sm:h-96">
+                                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80"
+                                     onerror="this.src='https://placehold.co/600x800/F2EDE2/1F2421?text=Khong+Gian'"
+                                     alt="Không gian gỗ tối giản"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <div class="rounded-3xl overflow-hidden shadow-md h-44 sm:h-52">
+                                <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1000&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/4A5D4E/F9F6F0?text=Matcha'"
+                                     alt="Đánh trà Matcha thủ công"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                        </div>
+                        <div class="col-span-5 pt-10 sm:pt-14 space-y-4 sm:space-y-6">
+                            <div class="rounded-3xl overflow-hidden shadow-md h-56 sm:h-64">
+                                <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.src='https://placehold.co/500x600/B86B4B/F9F6F0?text=Am+Gom'"
+                                     alt="Ấm trà gốm mộc"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <div class="rounded-3xl bg-sage text-paper p-6 sm:p-8 flex flex-col justify-between shadow-md">
+                                <span class="font-serif italic text-2xl sm:text-3xl leading-snug">“Trà ngon không cần cầu kỳ, chỉ cần đủ tĩnh để cảm nhận.”</span>
+                                <span class="text-xs uppercase tracking-[0.2em] text-paper/75 mt-4">— Mộc Trà Journal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. THỰC ĐƠN (INTERACTIVE MENU) ==================== -->
+        <section id="thuc-don" class="py-24 bg-paper-warm border-y border-charcoal/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Thưởng thức tại quán</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mt-2">Thực Đơn Mộc Trà</h2>
+                    <p class="text-charcoal-soft mt-3 font-light">Chọn một hương vị hợp tâm trạng hôm nay. Nhấn vào từng món để thêm nhanh vào giỏ hàng.</p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-10" id="menu-tabs">
+                    <button onclick="filterMenu('coldbrew')" data-tab="coldbrew" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-sage text-paper shadow-sm">
+                        Trà ủ lạnh
+                    </button>
+                    <button onclick="filterMenu('matcha')" data-tab="matcha" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-paper text-charcoal-soft hover:text-charcoal border border-charcoal/10">
+                        Matcha thủ công
+                    </button>
+                    <button onclick="filterMenu('hot')" data-tab="hot" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-paper text-charcoal-soft hover:text-charcoal border border-charcoal/10">
+                        Trà đạo nóng
+                    </button>
+                    <button onclick="filterMenu('wagashi')" data-tab="wagashi" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-paper text-charcoal-soft hover:text-charcoal border border-charcoal/10">
+                        Bánh Wagashi &amp; Mochi
+                    </button>
+                </div>
+
+                <!-- Menu Items Grid (Rendered by JS) -->
+                <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. BỘ SƯU TẬP TRÀ HỘP ==================== -->
+        <section id="bo-suu-tap" class="py-24 bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Mang hương vị về nhà</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mt-2">Bộ Sưu Tập Trà Hộp</h2>
+                    </div>
+                    <p class="text-sm text-charcoal-soft max-w-sm font-light">Đóng hộp thiếc giữ hương kèm túi giấy tối giản, phù hợp tự thưởng hoặc làm quà biếu tinh tế.</p>
+                </div>
+
+                <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. NHẬT KÝ TRÀ ==================== -->
+        <section id="nhat-ky" class="py-24 bg-paper-warm border-y border-charcoal/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Góc chia sẻ</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mt-2">Nhật Ký Trà</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Article 1 -->
+                    <article class="bg-paper rounded-3xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x400/4A5D4E/F9F6F0?text=Nhiet+Do+Nuoc'"
+                                 alt="Nghệ thuật canh nhiệt độ nước"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="text-[11px] uppercase tracking-widest text-sage font-semibold mb-2">Kỹ thuật pha • 4 phút đọc</div>
+                            <h3 class="font-serif text-2xl font-bold text-charcoal leading-snug mb-3 group-hover:text-sage transition-colors">
+                                Nghệ thuật canh nhiệt độ nước cho từng loại lá trà
+                            </h3>
+                            <p class="text-sm text-charcoal-soft font-light leading-relaxed mb-4 flex-grow">
+                                Nước quá sôi có thể làm trà xanh bị chát gắt, trong khi nước quá nguội lại không đánh thức hết hương hoa của Ô Long.
+                            </p>
+                            <button onclick="showToast('Bài viết chi tiết đang được cập nhật trên moctra.id.vn')" class="text-sm font-medium text-terracotta hover:text-terracotta-dark inline-flex items-center gap-1.5 self-start">
+                                Đọc tiếp <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="bg-paper rounded-3xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x400/B86B4B/F9F6F0?text=Chieu+Mua'"
+                                 alt="Chiều mưa uống trà gì"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="text-[11px] uppercase tracking-widest text-sage font-semibold mb-2">Cảm hứng • 3 phút đọc</div>
+                            <h3 class="font-serif text-2xl font-bold text-charcoal leading-snug mb-3 group-hover:text-sage transition-colors">
+                                Chiều mưa uống trà gì để lòng thật ấm?
+                            </h3>
+                            <p class="text-sm text-charcoal-soft font-light leading-relaxed mb-4 flex-grow">
+                                Khi tiếng mưa gõ nhẹ ngoài hiên kính, một ấm Ô Long nướng than hoặc Hojicha rang mộc luôn là lựa chọn dịu dàng nhất.
+                            </p>
+                            <button onclick="showToast('Bài viết chi tiết đang được cập nhật trên moctra.id.vn')" class="text-sm font-medium text-terracotta hover:text-terracotta-dark inline-flex items-center gap-1.5 self-start">
+                                Đọc tiếp <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="bg-paper rounded-3xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x400/1F2421/F9F6F0?text=Gom+Thu+Cong'"
+                                 alt="Gốm thủ công và hương vị"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="text-[11px] uppercase tracking-widest text-sage font-semibold mb-2">Văn hóa trà • 5 phút đọc</div>
+                            <h3 class="font-serif text-2xl font-bold text-charcoal leading-snug mb-3 group-hover:text-sage transition-colors">
+                                Gốm thủ công và cách chúng thay đổi hương vị chén trà
+                            </h3>
+                            <p class="text-sm text-charcoal-soft font-light leading-relaxed mb-4 flex-grow">
+                                Độ dày thành chén, lớp men mộc và khả năng giữ nhiệt của đất nung ảnh hưởng tinh tế đến cảm nhận đầu tiên trên môi.
+                            </p>
+                            <button onclick="showToast('Bài viết chi tiết đang được cập nhật trên moctra.id.vn')" class="text-sm font-medium text-terracotta hover:text-terracotta-dark inline-flex items-center gap-1.5 self-start">
+                                Đọc tiếp <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. ĐẶT BÀN / KHÔNG GIAN ==================== -->
+        <section id="dat-ban" class="py-24 bg-paper">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-paper-warm rounded-[2rem] border border-charcoal/10 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-5">
+                    <!-- Left Visual Info -->
+                    <div class="lg:col-span-2 bg-sage text-paper p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.2em] text-paper/75 font-semibold">Giữ chỗ trước</span>
+                            <h2 class="font-serif text-4xl font-semibold mt-2 mb-4">Đặt Không Gian</h2>
+                            <p class="text-sm text-paper/85 font-light leading-relaxed">
+                                Để giữ trọn sự yên tĩnh cho từng vị khách, Mộc Trà nhận đặt bàn trước cho các buổi trò chuyện riêng tư, đọc sách hoặc thưởng trà nhóm nhỏ.
+                            </p>
+                        </div>
+                        <div class="space-y-3 mt-10 text-sm text-paper/90 border-t border-paper/20 pt-6">
+                            <p class="flex items-center gap-3"><i class="fa-regular fa-clock w-4"></i> 07:30 – 22:00 hàng ngày</p>
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot w-4"></i> Số 42 Nguyễn Đình Chiểu, Q.3, TP.HCM</p>
+                            <p class="flex items-center gap-3"><i class="fa-regular fa-envelope w-4"></i> hello@moctra.id.vn</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Form -->
+                    <form id="booking-form" onsubmit="handleBooking(event)" class="lg:col-span-3 p-8 sm:p-10 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Họ và tên</label>
+                                <input type="text" name="name" required placeholder="Nguyễn Minh An" class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Số điện thoại</label>
+                                <input type="tel" name="phone" required placeholder="0901 234 567" class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Ngày đến</label>
+                                <input type="date" name="date" required class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Khung giờ</label>
+                                <input type="time" name="time" required value="15:00" class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Số khách</label>
+                                <select name="guests" class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                                    <option value="1">1 người</option>
+                                    <option value="2" selected>2 người</option>
+                                    <option value="3">3 người</option>
+                                    <option value="4">4 người</option>
+                                    <option value="5+">5+ người (nhóm)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-charcoal-soft uppercase tracking-wider mb-1.5">Khu vực mong muốn</label>
+                            <select name="area" class="w-full px-4 py-3 rounded-xl bg-paper border border-charcoal/15 focus:outline-none focus:border-sage text-sm">
+                                <option value="Phòng chiếu Tatami">Phòng chiếu Tatami (riêng tư, yên tĩnh)</option>
+                                <option value="Bàn gỗ cạnh cửa sổ">Bàn gỗ cạnh cửa sổ (ánh sáng tự nhiên)</option>
+                                <option value="Sân vườn tĩnh">Sân vườn tĩnh (thoáng mát, cây xanh)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-sage hover:bg-sage-dark text-paper font-medium text-sm transition-colors shadow-sm mt-2">
+                            Xác nhận đặt bàn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-charcoal text-paper/80 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-paper/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-sage text-paper flex items-center justify-center font-serif text-lg font-bold">M</div>
+                        <span class="font-serif text-2xl font-bold text-paper">Mộc Trà</span>
+                    </div>
+                    <p class="text-sm font-light leading-relaxed max-w-xs">
+                        Tiệm trà &amp; không gian tĩnh dành cho những ai tìm kiếm sự bình yên trong từng chén trà nguyên bản.
+                    </p>
+                </div>
+                <div class="space-y-2 text-sm font-light">
+                    <h4 class="font-serif text-lg text-paper font-semibold mb-3">Liên hệ</h4>
+                    <p>Số 42 Nguyễn Đình Chiểu, Quận 3, TP.HCM</p>
+                    <p>Giờ mở cửa: 07:30 – 22:00</p>
+                    <p>Email: <a href="mailto:hello@moctra.id.vn" class="hover:text-paper underline underline-offset-4">hello@moctra.id.vn</a></p>
+                </div>
+                <div class="space-y-2 text-sm font-light">
+                    <h4 class="font-serif text-lg text-paper font-semibold mb-3">Khám phá</h4>
+                    <div class="flex flex-col space-y-1.5">
+                        <a href="#triet-ly" class="hover:text-paper transition-colors">Triết lý &amp; Không gian</a>
+                        <a href="#thuc-don" class="hover:text-paper transition-colors">Thực đơn tại quán</a>
+                        <a href="#bo-suu-tap" class="hover:text-paper transition-colors">Bộ sưu tập trà hộp</a>
+                        <a href="#dat-ban" class="hover:text-paper transition-colors">Đặt bàn trước</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-paper/55 gap-2">
+                <p>© 2026 Mộc Trà. Bảo lưu mọi quyền.</p>
+                <p>moctra.id.vn</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 7. SHOPPING CART DRAWER ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 h-20 border-b border-charcoal/10 flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-charcoal">Giỏ hàng của bạn</h3>
+            <button onclick="toggleCart()" aria-label="Đóng giỏ hàng" class="p-2 rounded-full hover:bg-paper-warm text-charcoal">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <div class="p-6 border-t border-charcoal/10 bg-paper-warm space-y-4">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-charcoal-soft">Tạm tính</span>
+                <span id="cart-subtotal" class="font-bold text-xl text-charcoal">0đ</span>
+            </div>
+            <button onclick="checkoutCart()" class="w-full py-3.5 rounded-full bg-sage hover:bg-sage-dark text-paper font-medium text-sm transition-colors">
+                Gửi đơn hàng
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-6 py-3.5 rounded-full bg-charcoal text-paper text-sm shadow-xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fa-solid fa-circle-check text-terracotta"></i>
+        <span id="toast-message">Đã thêm vào giỏ hàng</span>
     </div>
-  </header>
 
-  <!-- Hero -->
-  <section id="top" class="relative overflow-hidden bg-[#2D1D13] text-white">
-    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
-      <div class="space-y-5">
-        <p class="inline-block text-xs uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-[#C98A4B]/20 text-[#F0C28E] border border-[#C98A4B]/40">
-          Đà Lạt • Gia Nghĩa • Lâm Đồng
-        </p>
-        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-          Hương vị cao nguyên rang mộc mỗi ngày
-        </h1>
-        <p class="text-[#E6D9C9] text-base sm:text-lg leading-relaxed">
-          Kết nối trực tiếp từ nông trại cà phê, xưởng cacao EJ Farm và vườn cây ăn trái đến từng ly đồ uống cân bằng, rõ nguồn gốc.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#san-pham" class="px-6 py-3 rounded-xl bg-[#C98A4B] text-[#23170F] font-semibold hover:bg-[#DDA266]">Xem catalogue</a>
-          <a href="#menu" class="px-6 py-3 rounded-xl border border-[#7E5D43] text-[#F6F1EA] hover:bg-white/10">Khám phá menu</a>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 gap-4">
-        <img src="https://i.imgur.com/rQBw1Ma.jpg" alt="Không gian Enjoy Coffee" class="rounded-2xl h-64 w-full object-cover shadow-lg" />
-        <img src="https://i.imgur.com/Oe0drdA.jpg" alt="Đồ uống và bánh tại quán" class="rounded-2xl h-64 w-full object-cover shadow-lg mt-8" />
-      </div>
-    </div>
-  </section>
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Dữ liệu thực đơn tại quán
+        const menuData = {
+            coldbrew: [
+                { id: 'm1', name: 'Cold Brew Ô Long Mơ Xanh', price: 65000, desc: 'Trà ô long ủ lạnh 14 giờ cùng mơ ngâm thủ công, thanh mát.', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm2', name: 'Bạch Trà Ủ Lạnh Vỏ Bưởi', price: 68000, desc: 'Hương hoa nhẹ, hậu ngọt sâu kèm chút tinh dầu bưởi tươi.', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm3', name: 'Hồng Trà Vải Hoa Nhài', price: 62000, desc: 'Vị trà êm dịu hòa quyện cùng vải thiều mọng nước.', img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80' }
+            ],
+            matcha: [
+                { id: 'm4', name: 'Matcha Latte Ceremonial', price: 75000, desc: 'Bột matcha tuyển chọn đánh tay bằng chổi tre với sữa tươi.', img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm5', name: 'Usucha Nguyên Bản', price: 70000, desc: 'Matcha đánh loãng với nước 75°C, trọn vị umami dịu nhẹ.', img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm6', name: 'Hojicha Kem Muối Mộc', price: 72000, desc: 'Trà xanh rang thơm mùi hạt dẻ phủ lớp kem mặn mịn màng.', img: 'https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=600&q=80' }
+            ],
+            hot: [
+                { id: 'm7', name: 'Ấm Ô Long Nướng Than', price: 95000, desc: 'Hương khói gỗ nhẹ, nước trà vàng óng, bền vị qua 5 tuần nước.', img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm8', name: 'Ấm Bạch Trà Mây Sớm', price: 110000, desc: 'Thanh tao, vị ngọt dịu, thư giãn nhẹ nhàng cho buổi sáng.', img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm9', name: 'Ấm Trà Hoa Cúc Mật Ong', price: 85000, desc: 'Dịu mắt, an thần, lý tưởng cho những chiều cuối tuần.', img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80' }
+            ],
+            wagashi: [
+                { id: 'm10', name: 'Mochi Đậu Đỏ Matcha', price: 48000, desc: 'Vỏ nếp mềm dẻo bọc nhân đậu đỏ ít ngọt thủ công.', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm11', name: 'Bánh Yokan Trà Xanh', price: 52000, desc: 'Thạch đậu trắng truyền thống kết hợp matcha nguyên chất.', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80' },
+                { id: 'm12', name: 'Set Wagashi Theo Mùa', price: 89000, desc: 'Gồm 2 bánh nghệ nhân tạo hình thủ công thưởng thức cùng trà nóng.', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80' }
+            ]
+        };
 
-  <!-- Sản phẩm có bộ lọc -->
-  <section id="san-pham" class="max-w-6xl mx-auto px-4 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-xs uppercase tracking-widest text-[#8C5828] font-semibold">Danh mục</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold">Sản phẩm nổi bật</h2>
-      </div>
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-[#23170F] text-white">Tất cả</button>
-        <button data-filter="coffee" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white border border-[#DFD2C2] hover:border-[#8C5828]">Cà phê</button>
-        <button data-filter="macca" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white border border-[#DFD2C2] hover:border-[#8C5828]">Macca</button>
-        <button data-filter="other" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white border border-[#DFD2C2] hover:border-[#8C5828]">Đặc sản khác</button>
-      </div>
-    </div>
+        // Dữ liệu bộ sưu tập trà hộp bán lẻ
+        const shopProducts = [
+            { id: 's1', name: 'Bạch Trà Mây Sớm', weight: 'Hộp thiếc 80g', price: 320000, img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80' },
+            { id: 's2', name: 'Ô Long Nướng Than', weight: 'Hộp thiếc 120g', price: 285000, img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=700&q=80' },
+            { id: 's3', name: 'Matcha Ceremonial', weight: 'Lon 50g chuẩn nghi lễ', price: 450000, img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80' },
+            { id: 's4', name: 'Set Ấm Gốm Mộc', weight: '1 ấm + 2 chén thủ công', price: 680000, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80' }
+        ];
 
-    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="product-card bg-white rounded-2xl border border-[#E6DACB] overflow-hidden flex flex-col" data-category="coffee">
-        <img src="https://i.imgur.com/QwPhMps.jpg" alt="Arabica Cầu Đất" class="h-48 w-full object-cover" />
-        <div class="p-5 flex-1 flex flex-col">
-          <span class="text-xs font-semibold text-[#8C5828]">Cà phê</span>
-          <h3 class="font-display text-2xl font-bold mt-1">Arabica Rang Vừa</h3>
-          <p class="text-sm text-[#5D493A] mt-1">Hương hoa quả nhẹ, chua thanh, hậu ngọt sạch.</p>
-          <div class="mt-auto pt-4 flex items-center justify-between">
-            <span class="font-bold text-[#23170F]">165.000đ / 250g</span>
-            <a href="#lien-he" class="text-sm font-semibold text-[#8C5828] hover:underline">Đặt mua</a>
-          </div>
-        </div>
-      </article>
+        let cart = [];
 
-      <article class="product-card bg-white rounded-2xl border border-[#E6DACB] overflow-hidden flex flex-col" data-category="coffee">
-        <img src="https://i.imgur.com/rQBw1Ma.jpg" alt="Robusta Honey" class="h-48 w-full object-cover" />
-        <div class="p-5 flex-1 flex flex-col">
-          <span class="text-xs font-semibold text-[#8C5828]">Cà phê</span>
-          <h3 class="font-display text-2xl font-bold mt-1">Robusta Honey Bazan</h3>
-          <p class="text-sm text-[#5D493A] mt-1">Đậm đà, tròn vị, phù hợp pha phin hoặc máy.</p>
-          <div class="mt-auto pt-4 flex items-center justify-between">
-            <span class="font-bold text-[#23170F]">135.000đ / 500g</span>
-            <a href="#lien-he" class="text-sm font-semibold text-[#8C5828] hover:underline">Đặt mua</a>
-          </div>
-        </div>
-      </article>
+        const formatVND = (num) => num.toLocaleString('vi-VN') + 'đ';
 
-      <article class="product-card bg-white rounded-2xl border border-[#E6DACB] overflow-hidden flex flex-col" data-category="macca">
-        <img src="https://i.imgur.com/Oe0drdA.jpg" alt="Hạt Macca sấy nứt vỏ" class="h-48 w-full object-cover" />
-        <div class="p-5 flex-1 flex flex-col">
-          <span class="text-xs font-semibold text-[#8C5828]">Macca</span>
-          <h3 class="font-display text-2xl font-bold mt-1">Macca Sấy Nứt Vỏ</h3>
-          <p class="text-sm text-[#5D493A] mt-1">Giòn bùi tự nhiên, đóng túi hút chân không tiện biếu tặng.</p>
-          <div class="mt-auto pt-4 flex items-center justify-between">
-            <span class="font-bold text-[#23170F]">180.000đ / 500g</span>
-            <a href="#lien-he" class="text-sm font-semibold text-[#8C5828] hover:underline">Đặt mua</a>
-          </div>
-        </div>
-      </article>
+        // Render thực đơn theo tab
+        function filterMenu(category) {
+            // Cập nhật giao diện tab
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                if (btn.dataset.tab === category) {
+                    btn.className = 'menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-sage text-paper shadow-sm';
+                } else {
+                    btn.className = 'menu-tab px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-paper text-charcoal-soft hover:text-charcoal border border-charcoal/10';
+                }
+            });
 
-      <article class="product-card bg-white rounded-2xl border border-[#E6DACB] overflow-hidden flex flex-col" data-category="other">
-        <img src="https://i.imgur.com/QwPhMps.jpg" alt="Chocolate EJ Farm" class="h-48 w-full object-cover" />
-        <div class="p-5 flex-1 flex flex-col">
-          <span class="text-xs font-semibold text-[#8C5828]">Đặc sản khác</span>
-          <h3 class="font-display text-2xl font-bold mt-1">Chocolate Thủ Công EJ Farm</h3>
-          <p class="text-sm text-[#5D493A] mt-1">Cacao lên men chuẩn vị, vị đắng dịu và thơm béo.</p>
-          <div class="mt-auto pt-4 flex items-center justify-between">
-            <span class="font-bold text-[#23170F]">120.000đ / hộp</span>
-            <a href="#lien-he" class="text-sm font-semibold text-[#8C5828] hover:underline">Đặt mua</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
+            const grid = document.getElementById('menu-grid');
+            const items = menuData[category] || [];
+            grid.innerHTML = items.map(item => `
+                <div class="bg-paper rounded-3xl p-4 border border-charcoal/5 shadow-sm hover:shadow-md transition-all flex gap-4 items-center">
+                    <img src="${item.img}" onerror="this.src='https://placehold.co/200x200/4A5D4E/F9F6F0?text=Tea'" alt="${item.name}" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-serif text-xl font-bold text-charcoal truncate">${item.name}</h3>
+                        <p class="text-xs text-charcoal-soft font-light line-clamp-2 mt-1">${item.desc}</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="font-semibold text-terracotta text-sm">${formatVND(item.price)}</span>
+                            <button onclick="addToCart('${item.id}', '${item.name}', ${item.price}, '${item.img}')" class="px-3.5 py-1.5 rounded-full bg-sage/10 hover:bg-sage text-sage hover:text-paper text-xs font-medium transition-colors">
+                                + Thêm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-  <!-- Menu theo nhóm -->
-  <section id="menu" class="bg-white border-y border-[#E6DACB] py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="mb-8">
-        <span class="text-xs uppercase tracking-widest text-[#8C5828] font-semibold">Tại quán</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold">Menu thức uống</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-[#F6F1EA] space-y-3">
-          <h3 class="font-display text-2xl font-bold">Cà phê &amp; Phin</h3>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Cà phê đen / sữa đá</span><span class="font-semibold">35.000đ</span></div>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Bạc xỉu cao nguyên</span><span class="font-semibold">42.000đ</span></div>
-          <div class="flex justify-between text-sm"><span>Cold Brew cam quế</span><span class="font-semibold">52.000đ</span></div>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#F6F1EA] space-y-3">
-          <h3 class="font-display text-2xl font-bold">Cacao &amp; Chocolate</h3>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Cacao nóng EJ Farm</span><span class="font-semibold">45.000đ</span></div>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Mocha đá xay</span><span class="font-semibold">55.000đ</span></div>
-          <div class="flex justify-between text-sm"><span>Hot Chocolate kem muối</span><span class="font-semibold">58.000đ</span></div>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#F6F1EA] space-y-3">
-          <h3 class="font-display text-2xl font-bold">Trà &amp; Bánh</h3>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Trà ô long đào sả</span><span class="font-semibold">48.000đ</span></div>
-          <div class="flex justify-between text-sm border-b border-[#E2D6C7] pb-2"><span>Trà thảo mộc Tây Nguyên</span><span class="font-semibold">45.000đ</span></div>
-          <div class="flex justify-between text-sm"><span>Tiramisu cà phê</span><span class="font-semibold">50.000đ</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+        // Render bộ sưu tập trà hộp
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = shopProducts.map(prod => `
+                <div class="bg-paper-warm rounded-3xl overflow-hidden border border-charcoal/5 group hover:shadow-md transition-all flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="${prod.img}" onerror="this.src='https://placehold.co/500x500/F2EDE2/1F2421?text=Moc+Tra'" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-[11px] uppercase tracking-wider text-sage font-semibold">${prod.weight}</span>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mt-1">${prod.name}</h3>
+                        <div class="mt-auto pt-4 flex items-center justify-between">
+                            <span class="font-semibold text-charcoal">${formatVND(prod.price)}</span>
+                            <button onclick="addToCart('${prod.id}', '${prod.name}', ${prod.price}, '${prod.img}')" class="w-10 h-10 rounded-full bg-sage hover:bg-sage-dark text-paper flex items-center justify-center transition-colors" aria-label="Thêm ${prod.name} vào giỏ">
+                                <i class="fa-solid fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-  <!-- Câu chuyện & Cơ sở -->
-  <section id="cau-chuyen" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
-    <div class="space-y-4">
-      <span class="text-xs uppercase tracking-widest text-[#8C5828] font-semibold">Nguồn gốc</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold">Quy trình khép kín từ vườn tới tách</h2>
-      <p class="text-[#5D493A] leading-relaxed">
-        Mỗi mẻ rang được kiểm soát nhiệt độ theo từng lô hạt nhằm giữ độ trong của hương thơm thay vì rang cháy át vị.
-      </p>
-      <ul class="space-y-2 text-sm text-[#3E2B1E]">
-        <li>• Roasting Factory: Đường 23/3, Gia Nghĩa, Lâm Đồng</li>
-        <li>• Xưởng cacao EJ Farm: Số 02 Sư Vạn Hạnh, Gia Nghĩa, Lâm Đồng</li>
-        <li>• Không gian trải nghiệm: 21 Hồ Tùng Mậu, Đà Lạt</li>
-      </ul>
-    </div>
-    <div class="rounded-2xl bg-[#23170F] text-[#F6F1EA] p-8 space-y-6">
-      <div class="grid grid-cols-2 gap-6">
-        <div><div class="font-display text-4xl font-bold text-[#E5B074]">100%</div><div class="text-xs text-[#D8C5B0]">Hạt chọn lọc theo mùa</div></div>
-        <div><div class="font-display text-4xl font-bold text-[#E5B074]">9+</div><div class="text-xs text-[#D8C5B0]">Điểm kết nối &amp; phân phối</div></div>
-        <div><div class="font-display text-4xl font-bold text-[#E5B074]">0</div><div class="text-xs text-[#D8C5B0]">Hương liệu tạo mùi tổng hợp</div></div>
-        <div><div class="font-display text-4xl font-bold text-[#E5B074]">7 ngày</div><div class="text-xs text-[#D8C5B0]">Hỗ trợ tư vấn sỉ/lẻ</div></div>
-      </div>
-    </div>
-  </section>
+        // Logic Giỏ hàng
+        function addToCart(id, name, price, img) {
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name, price, img, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Đã thêm "${name}" vào giỏ hàng`);
+        }
 
-  <!-- Tin tức -->
-  <section id="tin-tuc" class="bg-white border-t border-[#E6DACB] py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mb-8">Bản tin &amp; sự kiện</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-5 rounded-2xl border border-[#E6DACB]">
-          <div class="text-xs text-[#8C5828] font-semibold">Rang xay</div>
-          <h3 class="font-display text-2xl font-bold mt-1">Cách bảo quản cà phê hạt sau khi mở túi</h3>
-          <p class="text-sm text-[#5D493A] mt-2">Tránh ánh nắng trực tiếp và độ ẩm cao để giữ trọn tinh dầu thơm.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-[#E6DACB]">
-          <div class="text-xs text-[#8C5828] font-semibold">Cacao</div>
-          <h3 class="font-display text-2xl font-bold mt-1">Khác biệt giữa bột cacao nguyên chất và hỗn hợp</h3>
-          <p class="text-sm text-[#5D493A] mt-2">Nhận biết hàm lượng bơ cacao và độ mịn khi pha chế.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-[#E6DACB]">
-          <div class="text-xs text-[#8C5828] font-semibold">Sự kiện</div>
-          <h3 class="font-display text-2xl font-bold mt-1">Workshop thử nếm cuối tuần tại Đà Lạt</h3>
-          <p class="text-sm text-[#5D493A] mt-2">Trải nghiệm pour-over và ghép vị chocolate thủ công.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
 
-  <!-- Liên hệ -->
-  <footer id="lien-he" class="bg-[#23170F] text-[#F6F1EA] py-14">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
-      <div class="space-y-3">
-        <h2 class="font-display text-3xl font-bold">Đặt hàng &amp; hợp tác</h2>
-        <p class="text-sm text-[#D8C5B0]">Để lại thông tin, đội ngũ sẽ phản hồi báo giá sỉ, quà tặng doanh nghiệp hoặc lịch hẹn thử mẫu.</p>
-        <p class="text-sm text-[#E5B074]">Website: enjoycoffee.id.vn</p>
-      </div>
-      <form id="contact-form" class="space-y-3">
-        <input type="text" required placeholder="Họ và tên" class="w-full px-4 py-2.5 rounded-xl bg-[#332217] border border-[#543A28] text-sm focus:outline-none focus:border-[#E5B074]" />
-        <input type="email" required placeholder="Email liên hệ" class="w-full px-4 py-2.5 rounded-xl bg-[#332217] border border-[#543A28] text-sm focus:outline-none focus:border-[#E5B074]" />
-        <textarea rows="3" required placeholder="Sản phẩm hoặc nội dung cần tư vấn..." class="w-full px-4 py-2.5 rounded-xl bg-[#332217] border border-[#543A28] text-sm focus:outline-none focus:border-[#E5B074]"></textarea>
-        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#C98A4B] text-[#23170F] font-semibold text-sm hover:bg-[#DDA266]">Gửi yêu cầu</button>
-        <p id="form-status" class="text-sm text-[#E5B074] hidden">Đã ghi nhận yêu cầu của bạn.</p>
-      </form>
-    </div>
-  </footer>
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
 
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.product-card');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => b.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white border border-[#DFD2C2] hover:border-[#8C5828]');
-        btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-[#23170F] text-white';
-        cards.forEach((card) => {
-          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            badge.textContent = totalQty;
+            subtotalEl.textContent = formatVND(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-charcoal-soft py-12">
+                        <i class="fa-solid fa-mug-hot text-4xl text-sage/40 mb-3"></i>
+                        <p class="font-medium text-charcoal">Giỏ hàng đang trống</p>
+                        <p class="text-xs mt-1 font-light">Hãy chọn một món trà bạn yêu thích nhé.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-3 p-3 rounded-2xl bg-paper-warm border border-charcoal/5">
+                    <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-serif text-lg font-bold text-charcoal leading-tight truncate">${item.name}</h4>
+                            <button onclick="removeItem('${item.id}')" class="text-charcoal-soft hover:text-terracotta text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <p class="text-xs text-terracotta font-semibold mt-0.5">${formatVND(item.price)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-full bg-paper border border-charcoal/15 flex items-center justify-center text-xs hover:bg-sage hover:text-paper transition-colors">-</button>
+                            <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-full bg-paper border border-charcoal/15 flex items-center justify-center text-xs hover:bg-sage hover:text-paper transition-colors">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showToast('Giỏ hàng của bạn đang trống!');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast('Đặt hàng thành công! Mộc Trà sẽ sớm liên hệ xác nhận.');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.name.value;
+            const area = form.area.value;
+            form.reset();
+            showToast(`Cảm ơn ${name}! Đã giữ chỗ tại khu vực "${area}".`);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3200);
+        }
+
+        // Khởi tạo dữ liệu khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            filterMenu('coldbrew');
+            renderShop();
+            updateCartUI();
         });
-      });
-    });
-
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('form-status').classList.remove('hidden');
-      e.target.reset();
-    });
-  </script>
+    </script>
 </body>
 </html>
